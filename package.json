@@ -1,0 +1,64 @@
+{
+  "name": "yuanbao-pet",
+  "version": "1.0.0",
+  "description": "元宝 macOS desktop cat pet built with Electron, HTML, CSS, and JavaScript.",
+  "main": "main.js",
+  "author": "",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "generate-assets": "python3 tools/generate-yuanbao-assets.py",
+    "build": "electron-builder --mac",
+    "dist": "electron-builder --mac dmg"
+  },
+  "build": {
+    "appId": "com.local.yuanbao.pet",
+    "productName": "元宝",
+    "mac": {
+      "category": "public.app-category.entertainment",
+      "icon": "assets/icon/yuanbao-dock.icns",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "minimumSystemVersion": "12.0",
+      "hardenedRuntime": false
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "config/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "assets",
+        "to": "assets"
+      },
+      {
+        "from": "config",
+        "to": "config"
+      }
+    ],
+    "dmg": {
+      "contents": [
+        {
+          "x": 130,
+          "y": 220
+        },
+        {
+          "x": 410,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  }
+}

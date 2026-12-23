@@ -1,0 +1,145 @@
+{
+  "sit_idle": {
+    "label": "坐着发呆",
+    "fps": 8,
+    "loop": true,
+    "category": "static",
+    "playCount": 1,
+    "nextAction": null,
+    "allowAuto": true,
+    "minDuration": 10,
+    "assetPath": "assets/cat/sit_idle"
+  },
+  "scratch": {
+    "label": "挠痒",
+    "fps": 9,
+    "loop": false,
+    "category": "static",
+    "playCount": 2,
+    "nextAction": "sit_idle",
+    "allowAuto": true,
+    "minDuration": 0,
+    "assetPath": "assets/cat/scratch"
+  },
+  "act_cute": {
+    "label": "撒娇",
+    "fps": 8,
+    "loop": false,
+    "category": "static",
+    "playCount": 2,
+    "nextAction": "sit_idle",
+    "allowAuto": true,
+    "minDuration": 0,
+    "assetPath": "assets/cat/act_cute"
+  },
+  "sleep": {
+    "label": "趴下入睡",
+    "fps": 5,
+    "loop": true,
+    "category": "static",
+    "playCount": 1,
+    "nextAction": null,
+    "allowAuto": true,
+    "minDuration": 10,
+    "assetPath": "assets/cat/sleep"
+  },
+  "teaser": {
+    "label": "逗猫棒",
+    "fps": 10,
+    "loop": false,
+    "category": "dynamic",
+    "playCount": 2,
+    "nextAction": "sit_idle",
+    "allowAuto": true,
+    "minDuration": 0,
+    "assetPath": "assets/cat/teaser"
+  },
+  "walk_right": {
+    "label": "向右走",
+    "fps": 10,
+    "loop": false,
+    "category": "dynamic",
+    "playCount": 2,
+    "nextAction": "sit_idle",
+    "allowAuto": true,
+    "minDuration": 0,
+    "assetPath": "assets/cat/walk_right"
+  },
+  "walk_left": {
+    "label": "向左走",
+    "fps": 10,
+    "loop": false,
+    "category": "dynamic",
+    "playCount": 2,
+    "nextAction": "sit_idle",
+    "allowAuto": true,
+    "minDuration": 0,
+    "assetPath": "assets/cat/walk_left"
+  },
+  "lick_face": {
+    "label": "舔爪洗脸",
+    "fps": 9,
+    "loop": false,
+    "category": "dynamic",
+    "playCount": 2,
+    "nextAction": "sit_idle",
+    "allowAuto": true,
+    "minDuration": 0,
+    "assetPath": "assets/cat/lick_face"
+  },
+  "stretch": {
+    "label": "伸懒腰",
+    "fps": 8,
+    "loop": false,
+    "category": "dynamic",
+    "playCount": 1,
+    "nextAction": "sit_idle",
+    "allowAuto": true,
+    "minDuration": 0,
+    "assetPath": "assets/cat/stretch"
+  },
+  "pounce": {
+    "label": "扑玩具",
+    "fps": 12,
+    "loop": false,
+    "category": "dynamic",
+    "playCount": 1,
+    "nextAction": "sit_idle",
+    "allowAuto": true,
+    "minDuration": 0,
+    "assetPath": "assets/cat/pounce"
+  },
+  "sit_down": {
+    "label": "坐下",
+    "fps": 8,
+    "loop": false,
+    "category": "dynamic",
+    "playCount": 1,
+    "nextAction": "sleep",
+    "allowAuto": false,
+    "minDuration": 0,
+    "assetPath": "assets/cat/sit_down"
+  },
+  "stand_up": {
+    "label": "起身",
+    "fps": 8,
+    "loop": false,
+    "category": "dynamic",
+    "playCount": 1,
+    "nextAction": "sit_idle",
+    "allowAuto": false,
+    "minDuration": 0,
+    "assetPath": "assets/cat/stand_up"
+  },
+  "wake_up": {
+    "label": "睡醒",
+    "fps": 8,
+    "loop": false,
+    "category": "dynamic",
+    "playCount": 1,
+    "nextAction": "sit_idle",
+    "allowAuto": false,
+    "minDuration": 0,
+    "assetPath": "assets/cat/wake_up"
+  }
+}

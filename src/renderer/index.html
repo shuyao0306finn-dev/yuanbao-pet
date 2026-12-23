@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>元宝</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="stage" aria-label="元宝">
+    <div id="speech" role="status" aria-live="polite"></div>
+    <section id="petSurface" aria-label="元宝">
+      <video id="petVideo" muted playsinline></video>
+      <canvas id="petCanvas" width="512" height="512" aria-hidden="true"></canvas>
+      <img id="petFrame" alt="元宝当前动作帧" draggable="false">
+    </section>
+    <nav id="hoverBubbles" class="hover-bubbles" aria-label="元宝快捷气泡"></nav>
+    <section id="featurePanel" class="feature-panel hidden" aria-live="polite"></section>
+    <nav id="interactionBar" aria-label="互动按钮"></nav>
+  </main>
+
+  <script type="module" src="./pet.js"></script>
+</body>
+</html>

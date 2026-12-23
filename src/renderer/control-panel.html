@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>元宝控制面板</title>
+  <link rel="stylesheet" href="./control-panel.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>元宝控制面板</h1>
+        <p>动作、文案和设置会实时同步到桌面小猫。</p>
+      </div>
+      <div id="saveState">准备就绪</div>
+    </header>
+
+    <main>
+      <aside>
+        <section>
+          <div class="section-title">
+            <h2>当前状态</h2>
+          </div>
+          <div class="status-grid">
+            <div>
+              <span>动作</span>
+              <strong id="statusAction">-</strong>
+            </div>
+            <div>
+              <span>睡眠</span>
+              <strong id="statusSleep">-</strong>
+            </div>
+            <div>
+              <span>自动</span>
+              <strong id="statusAuto">-</strong>
+            </div>
+            <div>
+              <span>锁定</span>
+              <strong id="statusLock">-</strong>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <h2>基础设置</h2>
+          </div>
+          <label class="field">
+            <span>显示大小 <b id="petScaleLabel">100%</b></span>
+            <input id="petScale" type="range" min="0.5" max="2.6" step="0.05">
+          </label>
+          <label class="field">
+            <span>走路速度 <b id="walkSpeedLabel">4</b></span>
+            <input id="walkSpeed" type="range" min="1" max="18" step="1">
+          </label>
+          <label class="field">
+            <span>自动行为间隔 <b id="autoIntervalLabel">12s</b></span>
+            <input id="autoBehaviorInterval" type="range" min="5" max="120" step="1">
+          </label>
+          <label class="field">
+            <span>闲置消息间隔 <b id="idleIntervalLabel">45s</b></span>
+            <input id="idleMessageInterval" type="range" min="15" max="600" step="5">
+          </label>
+          <label class="switch">
+            <input id="autoBehaviorEnabled" type="checkbox">
+            <span>开启自动行为</span>
+          </label>
+          <label class="switch">
+            <input id="idleMessageEnabled" type="checkbox">
+            <span>开启闲置消息</span>
+          </label>
+          <label class="switch">
+            <input id="alwaysOnTop" type="checkbox">
+            <span>窗口始终置顶</span>
+          </label>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <h2>控制</h2>
+          </div>
+          <div class="button-row">
+            <button id="resumeAuto" type="button">恢复自动</button>
+            <button id="openAssets" type="button">素材文件夹</button>
+            <button id="openChat" type="button">打开聊天</button>
+          </div>
+          <div id="manualActions" class="action-buttons"></div>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <h2>番茄钟</h2>
+          </div>
+          <label class="field">
+            <span>专注分钟</span>
+            <input id="focusMinutes" type="number" min="1" max="180">
+          </label>
+          <label class="field">
+            <span>完成文案</span>
+            <input id="timerDoneMessage" type="text">
+          </label>
+          <div class="button-row">
+            <button id="startPomodoro" type="button">开始番茄钟</button>
+            <button id="stopTimer" type="button">停止</button>
+          </div>
+        </section>
+      </aside>
+
+      <div class="content">
+        <section>
+          <div class="section-title">
+            <div>
+              <h2>素材管理</h2>
+              <p>上传 MP4、MOV、GIF 或 PNG 序列帧，并绑定到一个或多个动作。</p>
+            </div>
+            <button id="uploadMaterial" class="primary" type="button">上传素材</button>
+          </div>
+          <div class="asset-workbench">
+            <div class="asset-left">
+              <div class="mini-title">动作列表</div>
+              <div id="assetActionList" class="asset-list"></div>
+              <div class="mini-title">已上传素材</div>
+              <div id="materialList" class="material-list"></div>
+            </div>
+            <div class="asset-right">
+              <div class="selected-grid">
+                <div>
+                  <span>当前动作</span>
+                  <strong id="selectedActionName">sit_idle</strong>
+                </div>
+                <div>
+                  <span>当前素材</span>
+                  <strong id="selectedMaterialName">默认素材</strong>
+                </div>
+              </div>
+              <div id="dropZone" class="drop-zone">
+                <strong>拖拽素材到这里替换当前动作</strong>
+                <span>支持单个 MP4/MOV/GIF，或多张 PNG 序列帧</span>
+              </div>
+              <div id="materialPreview" class="material-preview"></div>
+              <div class="button-row">
+                <button id="bindMaterial" type="button">绑定到勾选动作</button>
+                <button id="clearBinding" type="button">恢复默认素材</button>
+                <button id="deleteMaterial" class="danger" type="button">删除素材</button>
+                <button id="revealMaterial" type="button">查看文件</button>
+              </div>
+              <div class="mini-title">动作绑定</div>
+              <div id="materialActionBindings" class="binding-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <h2>动作素材与参数</h2>
+            <button id="rescanAssets" type="button">重新扫描</button>
+          </div>
+          <div id="actionTable" class="action-table"></div>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <h2>随机文案</h2>
+          </div>
+          <div class="two-col">
+            <label class="field">
+              <span>单击回应，每行一条</span>
+              <textarea id="clickMessages"></textarea>
+            </label>
+            <label class="field">
+              <span>闲置消息，每行一条</span>
+              <textarea id="idleMessages"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <h2>自定义互动按钮</h2>
+            <button id="addInteraction" type="button">新增互动</button>
+          </div>
+          <div id="interactions"></div>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <h2>AI 与系统能力</h2>
+            <button id="addAllowedPath" type="button">添加允许路径</button>
+          </div>
+          <div class="two-col">
+            <label class="field">
+              <span>应用白名单，每行一个 App 名</span>
+              <textarea id="appWhitelist"></textarea>
+            </label>
+            <label class="field">
+              <span>允许打开的文件/文件夹路径</span>
+              <textarea id="allowedPaths"></textarea>
+            </label>
+          </div>
+          <div class="two-col">
+            <label class="field">
+              <span>豆包模型 / 接入点 ID</span>
+              <input id="assistantModel" type="text">
+            </label>
+            <label class="field">
+              <span>语气模式</span>
+              <select id="toneMode">
+                <option value="cute">可爱</option>
+                <option value="encouraging">鼓励</option>
+                <option value="calm">冷静分析</option>
+                <option value="study">学习监督</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <h2>状态感知</h2>
+            <span id="focusModeState" class="state-pill">专注未开启</span>
+          </div>
+          <div class="two-col">
+            <label class="switch">
+              <input id="awarenessEnabled" type="checkbox">
+              <span>开启电量、时间和学习软件感知</span>
+            </label>
+            <label class="switch">
+              <input id="studyAppDetectionEnabled" type="checkbox">
+              <span>打开学习软件时自动安静陪伴</span>
+            </label>
+          </div>
+          <div class="two-col">
+            <label class="field">
+              <span>低电量阈值</span>
+              <input id="lowBatteryThreshold" type="number" min="5" max="60">
+            </label>
+            <label class="field">
+              <span>夜间提醒小时</span>
+              <input id="bedtimeHour" type="number" min="0" max="23">
+            </label>
+          </div>
+          <label class="field">
+            <span>学习软件名称，每行一个</span>
+            <textarea id="studyApps"></textarea>
+          </label>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <h2>学习监督</h2>
+            <button id="studyCheckin" type="button">今日打卡</button>
+          </div>
+          <div class="two-col">
+            <label class="switch">
+              <input id="studyModeEnabled" type="checkbox">
+              <span>开启学习提醒</span>
+            </label>
+            <label class="field">
+              <span>学习模式</span>
+              <select id="studyModeSelect">
+                <option value="cet6">六级模式</option>
+                <option value="ielts">雅思模式</option>
+                <option value="postgrad">保研模式</option>
+                <option value="portfolio">作品集模式</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span>今日进展</span>
+            <textarea id="studyProgress" placeholder="例如：背了 80 个单词，做了一套阅读"></textarea>
+          </label>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <h2>情绪陪伴</h2>
+            <button id="saveMood" type="button">记录心情</button>
+          </div>
+          <div class="two-col">
+            <label class="field">
+              <span>今日心情</span>
+              <select id="moodToday">
+                <option value="">未记录</option>
+                <option value="happy">开心</option>
+                <option value="calm">平静</option>
+                <option value="tired">疲惫</option>
+                <option value="stressed">焦虑</option>
+                <option value="sad">低落</option>
+              </select>
+            </label>
+            <div class="check-col">
+              <label><input id="encouragementEnabled" type="checkbox"> 每日一句鼓励</label>
+              <label><input id="comfortEnabled" type="checkbox"> 随机安慰</label>
+            </div>
+          </div>
+          <label class="field">
+            <span>心情备注</span>
+            <input id="moodNote" type="text" placeholder="今天发生了什么？">
+          </label>
+          <div class="two-col">
+            <label class="field">
+              <span>鼓励文案，每行一条</span>
+              <textarea id="encouragementMessages"></textarea>
+            </label>
+            <label class="field">
+              <span>安慰文案，每行一条</span>
+              <textarea id="comfortMessages"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <h2>每日新闻</h2>
+            <button id="dailyBrief" type="button">立即推送</button>
+          </div>
+          <label class="switch">
+            <input id="newsEnabled" type="checkbox">
+            <span>开启每日新闻摘要</span>
+          </label>
+          <label class="field">
+            <span>新闻类别，每行一个</span>
+            <textarea id="newsCategories"></textarea>
+          </label>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./control-panel.js"></script>
+</body>
+</html>

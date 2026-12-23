@@ -1,0 +1,124 @@
+{
+  "petName": "元宝",
+  "petScale": 1,
+  "basePetSize": 155,
+  "walkSpeed": 4,
+  "pounceStep": 8,
+  "autoBehaviorEnabled": true,
+  "autoBehaviorInterval": 12,
+  "idleMessageEnabled": true,
+  "idleMessageInterval": 45,
+  "alwaysOnTop": true,
+  "lastPosition": null,
+  "assistant": {
+    "provider": "doubao",
+    "arkApiKey": "",
+    "baseUrl": "https://ark.cn-beijing.volces.com/api/v3",
+    "model": "doubao-seed-2-0-mini-260428",
+    "toneMode": "cute",
+    "liveSearch": false,
+    "systemPrompt": "你是元宝，一只住在 macOS 桌面的银白小猫助手。用简洁、亲切、可靠的中文回答用户。需要打开本机应用时提醒用户可以直接说“打开 日历”这类指令。"
+  },
+  "systemAccess": {
+    "appWhitelist": [
+      "Safari",
+      "Google Chrome",
+      "Visual Studio Code",
+      "Calendar",
+      "Weather",
+      "Reminders",
+      "Music",
+      "网易云音乐",
+      "豆包",
+      "Notes",
+      "Finder"
+    ],
+    "allowedPaths": []
+  },
+  "news": {
+    "enabled": true,
+    "categories": [
+      "国内要闻",
+      "国际新闻",
+      "科技动态",
+      "艺术设计资讯"
+    ],
+    "pushOnStartup": true,
+    "lastPushDate": ""
+  },
+  "timer": {
+    "focusMinutes": 25,
+    "breakMinutes": 5,
+    "completionMessage": "番茄钟完成啦，元宝为你鼓掌！",
+    "nearEndMessage": "快结束啦，再坚持一下。"
+  },
+  "awareness": {
+    "enabled": true,
+    "lowBatteryEnabled": true,
+    "lowBatteryThreshold": 20,
+    "bedtimeEnabled": true,
+    "bedtimeHour": 23,
+    "studyAppDetectionEnabled": true,
+    "studyApps": [
+      "Anki",
+      "Notion",
+      "Obsidian",
+      "Visual Studio Code",
+      "Pages",
+      "Microsoft Word"
+    ],
+    "focusModeActive": false,
+    "lastLowBatteryAlertAt": "",
+    "lastBedtimeAlertDate": ""
+  },
+  "studyMode": {
+    "enabled": false,
+    "mode": "cet6",
+    "lastReminderDate": "",
+    "checkins": []
+  },
+  "emotion": {
+    "moodToday": "",
+    "moodNote": "",
+    "moodLog": [],
+    "encouragementEnabled": true,
+    "comfortEnabled": true,
+    "lastEncouragementDate": "",
+    "encouragementMessages": [
+      "今天也慢慢来，元宝陪你。",
+      "先做一小步，就已经很棒啦。",
+      "你已经在路上了，别急喵。"
+    ],
+    "comfortMessages": [
+      "如果今天有点累，先深呼吸一下。",
+      "元宝贴贴你，难过也可以慢慢过去。",
+      "不要一个人硬扛，先喝口水休息一下。"
+    ]
+  },
+  "interactions": [
+    {
+      "id": "play",
+      "name": "陪元宝玩",
+      "action": "pounce",
+      "messages": [
+        "元宝来啦！",
+        "抓到你了喵！"
+      ],
+      "returnToAuto": true,
+      "allowWhenSleeping": true,
+      "autoOnly": false
+    },
+    {
+      "id": "cute",
+      "name": "撒娇一下",
+      "action": "act_cute",
+      "messages": [
+        "喵？",
+        "要摸摸我吗？"
+      ],
+      "returnToAuto": true,
+      "allowWhenSleeping": false,
+      "autoOnly": false
+    }
+  ]
+}

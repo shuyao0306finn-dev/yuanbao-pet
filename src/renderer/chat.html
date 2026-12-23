@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>和元宝聊天</title>
+  <link rel="stylesheet" href="./chat.css">
+</head>
+<body>
+  <div class="chat-app">
+    <header>
+      <div>
+        <h1>元宝助手</h1>
+        <p>可以聊天、打开白名单 App、看新闻摘要和陪你专注。</p>
+      </div>
+      <button id="settingsToggle" type="button" title="设置">设置</button>
+    </header>
+
+    <section id="settingsPanel" class="settings hidden">
+      <label>
+        <span>豆包 / 火山方舟 API Key</span>
+        <input id="apiKey" type="password" placeholder="ARK_API_KEY">
+      </label>
+      <label>
+        <span>模型 / 接入点 ID</span>
+        <input id="model" type="text" value="doubao-seed-2-0-mini-260428" placeholder="例如 doubao-seed-... 或 ep-...">
+      </label>
+      <label>
+        <span>语气模式</span>
+        <select id="toneMode">
+          <option value="cute">可爱</option>
+          <option value="encouraging">鼓励</option>
+          <option value="calm">冷静分析</option>
+          <option value="study">学习监督</option>
+        </select>
+      </label>
+      <label class="check">
+        <input id="liveSearch" type="checkbox">
+        <span>保留搜索开关（豆包接口默认不联网；可用“搜索 关键词”打开浏览器）</span>
+      </label>
+      <label>
+        <span>长期偏好，每行一条</span>
+        <textarea id="preferences" placeholder="例如：我喜欢简短回答&#10;例如：学习时提醒我先列计划"></textarea>
+      </label>
+      <button id="saveSettings" type="button">保存设置</button>
+    </section>
+
+    <nav class="quick-actions">
+      <button data-app="天气" type="button">天气</button>
+      <button data-app="日历" type="button">日历</button>
+      <button data-app="提醒事项" type="button">待办</button>
+      <button data-app="浏览器" type="button">浏览器</button>
+      <button id="openPath" type="button">文件</button>
+      <button id="dailyBrief" type="button">新闻</button>
+      <button id="pomodoro" type="button">番茄钟</button>
+      <button id="clearHistory" type="button">清空聊天</button>
+    </nav>
+
+    <main id="messages" aria-live="polite"></main>
+
+    <form id="composer">
+      <input id="prompt" type="text" autocomplete="off" placeholder="问元宝，或输入：打开 备忘录">
+      <button type="submit">发送</button>
+    </form>
+  </div>
+
+  <script type="module" src="./chat.js"></script>
+</body>
+</html>
